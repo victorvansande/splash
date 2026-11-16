@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
-  :root { --sat:0.3; --bg:color-mix(in srgb, #003399 calc(var(--sat)*100%), #3c3c41); --panel:color-mix(in srgb, #0b3da6 calc(var(--sat)*100%), #4b4b52); --navy:color-mix(in srgb, #00205f calc(var(--sat)*100%), #2e2e33); --line:rgba(255,255,255,.22); --ink:#ffffff; --muted:#c3d0f2; --room:#ffffff; --wall:#00205f; --geel:color-mix(in srgb, #FFCC33 calc(var(--sat)*100%), #c9c9c9); --rood:#FF3333; --roze:#FF99CC; --groen:#479554;
+  :root { --sat:0.5; --bg:color-mix(in srgb, #003399 calc(var(--sat)*100%), #3c3c41); --panel:color-mix(in srgb, #0b3da6 calc(var(--sat)*100%), #4b4b52); --navy:color-mix(in srgb, #00205f calc(var(--sat)*100%), #2e2e33); --line:rgba(255,255,255,.22); --ink:#ffffff; --muted:#c3d0f2; --room:#ffffff; --wall:#00205f; --geel:color-mix(in srgb, #FFCC33 calc(var(--sat)*100%), #c9c9c9); --rood:#FF3333; --roze:#FF99CC; --groen:#479554;
   --fb:"Sofia Pro","SofiaPro","Poppins",system-ui,sans-serif; --fh:"ProvidenceSansPro","Providence Sans Pro","Patrick Hand","Sofia Pro","Poppins",sans-serif; }
   * { box-sizing:border-box; }
   .desat { filter:grayscale(calc(1 - var(--sat))); transition:filter 2.4s ease; }
@@ -649,7 +649,7 @@ function zoomTo(t, digit, col){
 // ---------- colour level ----------
 function setColorLevel(){
   const n=TARGETS.filter(t=>state[t.slot]).length;
-  document.documentElement.style.setProperty('--sat', (0.3+0.7*n/TARGETS.length).toFixed(3));
+  document.documentElement.style.setProperty('--sat', (0.5+0.5*n/TARGETS.length).toFixed(3));
   const pg=document.getElementById('prog'); if(pg) pg.textContent = n===TARGETS.length ? 'alle kleuren terug!' : `${n} van ${TARGETS.length} kleuren terug`;
 }
 setColorLevel();
