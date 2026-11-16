@@ -499,7 +499,7 @@
 <div id="score" class="ov"><div class="card2">
   <div class="shead"><h3>Het <span>scorebord</span></h3><div class="stabs"><button class="on" data-tab="give" type="button">Punten geven</button><button data-tab="board" type="button">Klassement</button></div></div>
   <div class="spanel on" id="sp-give">
-    <div class="slegend">Volgorde klaar: <b>1e 10</b> · <b>2e 8</b> · <b>3e 6</b> · <b>4e 5</b> · <b>5e 4</b> · <b>6e 3</b> · extra moeite <b>+1</b><span class="sp2"></span><button class="sbtn" id="sAuto" type="button">Volgorde uit het portaal overnemen</button><button class="sbtn" id="sClear" type="button">Wissen</button></div>
+    <div class="slegend">Volgorde klaar: <b>1e 10</b> · <b>2e 8</b> · <b>3e 6</b> · <b>4e 5</b> · <b>5e 4</b> · <b>6e 3</b> · extra moeite <b>+3</b><span class="sp2"></span><button class="sbtn" id="sAuto" type="button">Volgorde uit het portaal overnemen</button><button class="sbtn" id="sClear" type="button">Wissen</button></div>
     <div id="srows"></div>
   </div>
   <div class="spanel" id="sp-board"><div class="board" id="board"></div></div>
@@ -1015,7 +1015,7 @@ document.getElementById("uclose").onclick=()=>document.getElementById("uitleg").
 // ---------- scorebord ----------
 const PLACEPTS=[10,8,6,5,4,3];
 function sc(){ state.score=state.score||{}; return state.score; }
-function scoreOf(i){ const s=sc()[i]||{}; return (s.place?PLACEPTS[s.place-1]:0)+(s.extra?1:0)+(Number(s.free)||0); }
+function scoreOf(i){ const s=sc()[i]||{}; return (s.place?PLACEPTS[s.place-1]:0)+(s.extra?3:0)+(Number(s.free)||0); }
 function teamName(i){ return TEAMS[i].filter(Boolean).join(" &amp; "); }
 function renderScore(){
   const R=document.getElementById("srows"); R.innerHTML="";
@@ -1023,7 +1023,7 @@ function renderScore(){
   TEAMS.forEach((m,i)=>{ const s=sc()[i]||{}; const row=document.createElement("div"); row.className="srow";
     row.innerHTML=`<div class="sname"><div class="pc2" style="background:${TCOL[i]}">${i+1}</div><div><b>${teamName(i)}</b><small>${TEAMROOM[i]}</small></div></div>
       <div class="sgrp"><small>Plaats</small><div class="places">${PLACEPTS.map((_,k)=>`<button type="button" data-p="${k+1}" class="${s.place===k+1?"on":(taken[k+1]!==undefined?"taken":"")}">${k+1}e</button>`).join("")}</div></div>
-      <div class="sgrp"><small>Extra moeite</small><button type="button" class="xtra ${s.extra?"on":""}">${s.extra?"+1 punt":"+1"}</button></div>
+      <div class="sgrp"><small>Extra moeite</small><button type="button" class="xtra ${s.extra?"on":""}">${s.extra?"+3 punten":"+3"}</button></div>
       <div class="sgrp"><small>Vrije punten</small><div class="free"><button type="button" data-d="-1">−</button><input type="number" step="1" value="${Number(s.free)||0}" aria-label="Vrije punten"><button type="button" data-d="1">+</button></div></div>
       <div class="stot">${scoreOf(i)}</div>`;
     const upd=(fn)=>{ const o=sc()[i]=sc()[i]||{}; fn(o); save(); renderScore(); const tt=document.querySelectorAll("#srows .stot")[i]; tt.classList.add("bump"); };
