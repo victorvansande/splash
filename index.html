@@ -176,6 +176,30 @@
   .cl-fill { height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,#479554,#FFCC33 55%,#FF99CC 80%,#FF3333); background-size:440px 100%; transition:width 1s linear; }
   @media (max-width:640px){ .clock { height:120px; } .cl-time { font-size:58px; } .tbtns { width:100%; } .clockwrap { width:100%; } }
 
+  /* ---------- HQ-console ---------- */
+  .console { display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:16px; margin:30px 0 22px; align-items:stretch; }
+  .cmain { display:flex; flex-direction:column; gap:12px; min-width:0; }
+  .console .entry { margin:0; flex:1; }
+  .actions { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  .act { display:flex; align-items:center; gap:12px; text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:12px 14px; color:var(--ink); cursor:pointer; font-family:var(--fb); transition:border-color .25s, background .25s, transform .25s; min-width:0; }
+  .act:hover { border-color:rgba(255,255,255,.5); background:color-mix(in srgb, var(--panel) 85%, #fff); }
+  .act:active { transform:translateY(1px); }
+  .act:focus-visible, .tbtn:focus-visible { outline:3px solid var(--geel); outline-offset:2px; }
+  .act .ai { width:42px; height:42px; border-radius:12px; background:var(--navy); display:grid; place-items:center; flex:none; }
+  .act .ai svg { width:24px; height:24px; }
+  .act .at { min-width:0; }
+  .act b { display:block; font-size:15px; font-weight:700; line-height:1.2; }
+  .act small { display:block; color:var(--muted); font-size:12px; line-height:1.3; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .timecard { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:14px 16px 16px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
+  .timecard .clock { height:122px; padding-bottom:18px; }
+  .timecard .cl-time { font-size:62px; }
+  .timecard .cl-bar { margin:0 6px; height:10px; }
+  .tbtn { font:700 16px var(--fb); border-radius:12px; padding:12px; border:2px solid var(--geel); background:var(--geel); color:#00205f; cursor:pointer; transition:background .25s, color .25s; }
+  .tbtn.ghost { background:transparent; color:var(--ink); border-color:var(--line); }
+  .tbtn.ghost:hover { border-color:var(--geel); }
+  @media (max-width:1320px){ .actions { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:900px){ .console { grid-template-columns:1fr; } }
+  @media (max-width:640px){ .console { margin:18px 0 16px; gap:12px; } .act { padding:10px 12px; } .act small { display:none; } .act .ai { width:34px; height:34px; } .act .ai svg { width:20px; height:20px; } .timecard .cl-time { font-size:54px; } }
   .ov { position:fixed; inset:0; z-index:25; display:grid; place-items:center; background:rgba(0,20,60,.45); backdrop-filter:blur(10px) saturate(.8); -webkit-backdrop-filter:blur(10px) saturate(.8); opacity:0; pointer-events:none; transition:opacity .5s; }
   .ov.show { opacity:1; pointer-events:auto; }
   .ov .card2 { background:var(--panel); border:1px solid var(--line); border-radius:26px; padding:26px 30px 24px; box-shadow:0 24px 60px rgba(0,0,0,.35); transform:translateY(14px) scale(.97); transition:transform .65s cubic-bezier(.2,1.3,.4,1); }
@@ -329,6 +353,7 @@
     h1 { font-size:40px; }
     .lede { font-size:14px; }
     .codebar { gap:6px; justify-content:space-between; padding-bottom:0; }
+    .codelabel { font-size:13px; letter-spacing:.1em; }
     .slot { width:auto; min-width:0; flex:1 1 0; height:64px; font-size:34px; border-radius:12px; border-width:2px; }
     .slot small { display:none; }
     .entry { margin:18px 0 16px; padding:12px; gap:10px; }
@@ -376,25 +401,31 @@
     </div>
   </header>
 
+  <section class="console">
+    <div class="cmain">
   <form class="entry" id="form" autocomplete="off">
     <div class="swatch" id="swatch"></div>
     <label class="hexbox"><span>#</span><input id="hex" maxlength="7" placeholder="FFFFFF" spellcheck="false" aria-label="Hexcode"></label>
     <button type="submit">Spat!</button>
     <div id="msg">Kleurmusketier: typ de kleurcode in.</div>
   </form>
-
-  <div class="toolbar">
-    <div class="clockwrap">
+      <nav class="actions" aria-label="Spelleiding">
+        <button id="distribute" class="act" type="button"><span class="ai"><svg class="desat" style="fill:#FFCC33"><use href="#ic-boog"/></svg></span><span class="at"><b id="distLabel">Verdeel groepen</b><small id="distSub">Duo's naar hun kamer</small></span></button>
+        <button id="wheelBtn" class="act" type="button"><span class="ai"><svg class="desat" style="fill:#FF99CC"><use href="#ic-cirkel"/></svg></span><span class="at"><b>Extra opdrachtje</b><small>Draai aan het rad</small></span></button>
+        <button id="uitlegBtn" class="act" type="button"><span class="ai"><svg class="desat" style="fill:#60A5FA"><use href="#ic-streep"/></svg></span><span class="at"><b>Uitleg</b><small>Spelregels op het scherm</small></span></button>
+        <button id="scoreBtn" class="act" type="button"><span class="ai"><svg class="desat" style="fill:#7BC47F"><use href="#ic-ster"/></svg></span><span class="at"><b>Punten</b><small>Scorebord en klassement</small></span></button>
+      </nav>
+    </div>
+    <aside class="timecard">
       <div class="clock" id="clock">
         <svg class="blob" viewBox="0 0 400 175" preserveAspectRatio="none" aria-hidden="true"><g id="blobfill" fill="#FFCC33"><path d="M18 30 C60 8 140 14 210 10 C280 6 350 12 384 26 C398 40 392 62 396 80 C400 100 388 118 360 126 C300 138 220 130 150 134 C90 138 40 132 16 118 C2 104 8 84 4 66 C0 48 6 38 18 30 Z"/><path d="M104 128 q7 0 7 12 v16 a7 7 0 0 1 -14 0 v-16 q0 -12 7 -12z"/><path d="M262 128 q5 0 5 9 v24 a5 5 0 0 1 -10 0 v-24 q0 -9 5 -9z"/><circle cx="330" cy="150" r="6"/><circle cx="60" cy="148" r="4"/></g></svg>
         <div class="cl-label" id="clLabel">Klaar om te starten</div>
         <div class="cl-time" id="timer">25:00</div>
       </div>
       <div class="cl-bar"><div class="cl-fill" id="clFill"></div></div>
-    </div>
-    <span class="sp"></span>
-    <div class="tbtns"><button id="timerBtn" type="button">Start opdrachten</button><button id="distribute" type="button">Verdeel groepen</button><button id="wheelBtn" type="button">Extra opdrachtje</button><button id="uitlegBtn" type="button">Uitleg</button><button id="scoreBtn" type="button">Punten</button></div>
-  </div>
+      <button id="timerBtn" class="tbtn" type="button">Start opdrachten</button>
+    </aside>
+  </section>
   <div class="grid" id="upper"></div>
   <div class="two" id="lower"></div>
 
@@ -883,7 +914,7 @@ function layoutPawns(animate){
 }
 function markOccupied(){ TEAMROOM.forEach(n=>{ const tg=TARGETS.find(q=>q.name===n); if(tg) document.querySelectorAll(`#upper text[data-target="${tg.slot}"], #lower text[data-target="${tg.slot}"]`).forEach(e=>e.classList.toggle("occ", !!state.verdeeld)); }); }
 const distBtn=document.getElementById("distribute");
-function setBtn(){ distBtn.textContent = state.verdeeld ? "Terug naar HQ" : "Verdeel groepen"; }
+function setBtn(){ document.getElementById("distLabel").textContent = state.verdeeld ? "Terug naar HQ" : "Verdeel groepen"; document.getElementById("distSub").textContent = state.verdeeld ? "Pionnen terug naar de refter" : "Duo's naar hun kamer"; }
 const TFLOOR=["1ste verdiep","2de verdiep","3de verdiep","3de verdiep","gelijkvloers","2de verdiep"];
 (function(){ const g=document.getElementById("vgrid");
   TEAMS.forEach((m,i)=>{ const d=document.createElement("div"); d.className="vcard"; d.style.animationDelay=(0.16*i+0.25)+"s";
@@ -917,7 +948,7 @@ const fmt=ms=>{ const s=Math.max(0,Math.floor(ms/1000)); return String(Math.floo
 function slotOfTeam(i){ const tg=TARGETS.find(q=>q.name===TEAMROOM.at(i)); return tg?tg.slot:null; }
 function tick(){
   const clock=document.getElementById("clock"), lab=document.getElementById("clLabel"), fill=document.getElementById("clFill"), bf=document.getElementById("blobfill");
-  if(!state.start){ timerEl.textContent=fmt(DUR); clock.className="clock idle"; lab.textContent="Klaar om te starten"; fill.style.width="0%"; bf.setAttribute("fill","#FFCC33"); timerBtn.textContent="Start opdrachten"; pawns.forEach(p=>{ p.querySelector(".pn i").textContent=""; }); return; }
+  if(!state.start){ timerEl.textContent=fmt(DUR); clock.className="clock idle"; lab.textContent="Klaar om te starten"; fill.style.width="0%"; bf.setAttribute("fill","#FFCC33"); timerBtn.textContent="Start opdrachten"; timerBtn.classList.remove("ghost"); pawns.forEach(p=>{ p.querySelector(".pn i").textContent=""; }); return; }
   const el=Date.now()-state.start, left=DUR-el, late=left<0;
   if(late && !state.rang){ state.rang=true; save(); if(left>-3000) timeUpSound(); }
   const txt = late ? "+"+fmt(-left) : fmt(left);
@@ -926,7 +957,7 @@ function tick(){
   lab.textContent = late ? "Over tijd!" : (left<5*60*1000 ? "Laatste minuten" : "Resterende tijd");
   bf.setAttribute("fill", late ? "#FF3333" : (left<5*60*1000 ? "#FF99CC" : "#FFCC33"));
   fill.style.width = Math.min(100, el/DUR*100).toFixed(2)+"%";
-  timerBtn.textContent="Timer resetten";
+  timerBtn.textContent="Timer resetten"; timerBtn.classList.add("ghost");
   pawns.forEach((p,i)=>{ const sl=slotOfTeam(i), it=p.querySelector(".pn i"); const done=state.times && state.times[sl];
     if(state[sl] && done){ it.textContent="klaar na "+fmt(done-state.start); it.className="done"; }
     else if(state[sl]){ it.textContent="klaar"; it.className="done"; }
