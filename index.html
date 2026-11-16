@@ -196,6 +196,52 @@
   #wres.show { opacity:1; transform:none; }
   #wres .wn { flex:none; width:46px; height:46px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:22px; color:#00205f; }
   #wres .wt { font-weight:700; font-size:19px; line-height:1.3; }
+  /* ---------- kluisslot ---------- */
+  #lock { position:fixed; inset:0; z-index:40; display:none; background:radial-gradient(120% 90% at 50% 40%, #3a3f49, #16181d); color:#e9ecf2; overflow:hidden; font-family:var(--fb); }
+  #lock.show { display:block; }
+  #lock .lsplat { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+  #lock .lwrap { position:relative; z-index:2; height:100%; display:flex; align-items:center; justify-content:center; gap:clamp(24px,5vw,80px); padding:20px; transition:opacity 1s, transform 1.2s cubic-bezier(.6,0,.3,1); }
+  #lock .ldoor { width:min(42vw,62vh,520px); flex:none; transition:transform 2s cubic-bezier(.6,0,.25,1), opacity 1.4s 0.6s, width 1.2s; transform-origin:0% 50%; }
+  #lock .ldoor .lwheel { transform-origin:200px 200px; transition:transform 2.6s cubic-bezier(.5,0,.2,1); }
+  #lock .ldoor .bolt { transition:transform .7s cubic-bezier(.6,0,.3,1); }
+  #lock .ldoor .led { transition:fill .4s; }
+  #lock.spin .ldoor .lwheel { transform:rotate(-720deg); }
+  #lock.bolts .ldoor .bolt.l { transform:translateX(26px); } #lock.bolts .ldoor .bolt.r { transform:translateX(-26px); }
+  #lock.bolts .ldoor .bolt.t { transform:translateY(26px); } #lock.bolts .ldoor .bolt.b { transform:translateY(-26px); }
+  #lock.ok .ldoor .led { fill:#5BE38A; }
+  #lock.open .ldoor { transform:perspective(1400px) rotateY(-105deg); opacity:0; }
+  #lock .lpad { width:min(92vw,380px); text-align:center; transition:opacity .8s, transform .9s cubic-bezier(.6,0,.3,1); }
+  #lock.open .lpad, #lock.ok .lpad { opacity:0; transform:translateY(30px); pointer-events:none; }
+  #lock.spin .lpad { position:absolute; }
+  #lock.spin .ldoor { transform:scale(1.25); }
+  #lock.spin.open .ldoor { transform:perspective(1400px) scale(1.25) rotateY(-105deg); }
+  #lock .ltitle { font-size:13px; letter-spacing:.28em; text-transform:uppercase; color:#9aa2b1; margin-bottom:6px; }
+  #lock h2 { font-family:var(--fh); font-weight:400; font-size:clamp(34px,4vw,52px); margin:0 0 18px; line-height:1; }
+  #lock .ldig { display:flex; gap:8px; justify-content:center; margin-bottom:18px; }
+  #lock .ldig div { width:48px; height:64px; border-radius:12px; background:#0d0f13; box-shadow:inset 0 2px 6px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.08); display:grid; place-items:center; font-size:36px; font-weight:800; color:#FFCC33; font-variant-numeric:tabular-nums; transition:color .3s, background .3s; }
+  #lock .ldig div.f { animation:kpop .25s ease-out; }
+  @keyframes kpop { 0% { transform:scale(1.18); } 100% { transform:scale(1); } }
+  #lock.bad .ldig div { color:#FF5A5A; }
+  #lock.bad .ldig { animation:shake .5s; }
+  #lock.ok .ldig div { color:#5BE38A; }
+  #lock .keys { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  #lock .keys button { height:clamp(58px,8.5vh,76px); border-radius:16px; border:0; font:700 clamp(24px,3.2vh,30px) var(--fb); color:#e9ecf2; cursor:pointer; background:linear-gradient(#5a606c,#3c414b); box-shadow:0 4px 0 #23262d, inset 0 1px 0 rgba(255,255,255,.18); transition:transform .08s, box-shadow .08s; touch-action:manipulation; }
+  #lock .keys button:active, #lock .keys button.press { transform:translateY(3px); box-shadow:0 1px 0 #23262d, inset 0 1px 0 rgba(255,255,255,.18); }
+  #lock .keys .kok { background:linear-gradient(#FFD95A,#E8B520); color:#2a2100; box-shadow:0 4px 0 #9c7a12, inset 0 1px 0 rgba(255,255,255,.4); }
+  #lock .keys .kdel { font-size:18px; }
+  #lock .lmsg { min-height:22px; margin-top:14px; font-size:15px; color:#9aa2b1; }
+  #lock .lexit { position:absolute; top:12px; right:14px; z-index:5; font:600 12px var(--fb); color:rgba(255,255,255,.28); background:none; border:0; cursor:pointer; padding:8px; user-select:none; -webkit-user-select:none; }
+  #lock .lexit i { display:block; height:2px; width:0; background:rgba(255,255,255,.5); transition:width 1.5s linear; }
+  #lock .lexit.hold i { width:100%; }
+  #lock .lwin { position:absolute; inset:0; z-index:3; display:grid; place-items:center; text-align:center; pointer-events:none; }
+  #lock .lwin > div { opacity:0; transform:scale(.8); transition:opacity 1s, transform 1.2s cubic-bezier(.2,1.5,.4,1); }
+  #lock.win .lwin > div { opacity:1; transform:none; }
+  #lock .lwin::before { content:''; position:absolute; width:min(92vw,980px); height:min(60vh,520px); background:radial-gradient(closest-side, rgba(0,32,95,.9) 55%, rgba(0,32,95,0)); opacity:0; transition:opacity 1s; }
+  #lock.win .lwin::before { opacity:1; }
+  #lock .lwin h1 { position:relative; font-family:var(--fh); font-weight:700; font-size:clamp(56px,10vw,150px); line-height:.9; margin:0; color:#FFCC33; text-shadow:0 6px 0 rgba(0,0,0,.25); }
+  #lock .lwin p { position:relative; font-size:clamp(18px,2.2vw,30px); font-weight:600; margin:18px 0 0; color:#fff; }
+  #lock.win { background:radial-gradient(120% 90% at 50% 40%, #0a3aa8, #00205f); transition:background 2s; }
+  @media (max-width:760px){ #lock .lwrap { flex-direction:column; gap:18px; } #lock .ldoor { width:min(46vw,26vh); } #lock .ldig div { width:42px; height:56px; font-size:30px; } }
   /* ---------- scorebord ---------- */
   #score .card2 { width:min(96vw,1180px); max-height:94vh; overflow:auto; text-align:left; }
   #score h3 { font-family:var(--fh); font-weight:400; font-size:clamp(34px,4vw,58px); margin:0; line-height:1; }
@@ -354,7 +400,7 @@
 
   <footer>
     <span>Limburgstraat 49-53 · HQ: refter, 2de verdiep</span>
-    <span><button id="showintro">intro</button> · <button id="reset" title="Spel resetten">reset</button></span>
+    <span><button id="showintro">intro</button> · <button id="lockBtn" title="Kluisslot openen (voor bij de kluis)">kluis</button> · <button id="reset" title="Spel resetten">reset</button></span>
   </footer>
 </div>
 
@@ -398,6 +444,28 @@
   </div>
   <div class="ufoot"><div class="together">We spelen samen. Klaar? Help een ander duo.</div><div class="wbtns" style="margin:0"><button id="uclose" type="button">Sluiten</button></div></div>
 </div></div>
+<div id="lock">
+  <svg class="lsplat" id="lsplat" aria-hidden="true"></svg>
+  <button class="lexit" id="lexit" type="button">houd ingedrukt om te sluiten<i></i></button>
+  <div class="lwrap">
+    <svg class="ldoor" viewBox="-12 -12 424 424" aria-hidden="true">
+      <rect class="bolt l" x="-8" y="120" width="40" height="18" rx="5" fill="#9aa1ad"/><rect class="bolt l" x="-8" y="262" width="40" height="18" rx="5" fill="#9aa1ad"/><rect class="bolt r" x="368" y="120" width="40" height="18" rx="5" fill="#9aa1ad"/><rect class="bolt r" x="368" y="262" width="40" height="18" rx="5" fill="#9aa1ad"/><rect class="bolt t" x="191" y="-8" width="18" height="40" rx="5" fill="#9aa1ad"/><rect class="bolt b" x="191" y="368" width="18" height="40" rx="5" fill="#9aa1ad"/>
+      <circle cx="200" cy="200" r="190" fill="#5b6270"/><circle cx="200" cy="200" r="174" fill="#7a8291"/>
+      <circle cx="200" cy="200" r="162" fill="none" stroke="#5b6270" stroke-width="5" stroke-dasharray="3 12"/>
+      <circle cx="200" cy="200" r="124" fill="#666d7b"/>
+      <g class="lwheel"><circle cx="200" cy="200" r="92" fill="none" stroke="#c9ced8" stroke-width="13"/><g stroke="#c9ced8" stroke-width="13" stroke-linecap="round"><line x1="200" y1="86" x2="200" y2="314"/><line x1="86" y1="200" x2="314" y2="200"/><line x1="119" y1="119" x2="281" y2="281"/><line x1="281" y1="119" x2="119" y2="281"/></g><circle cx="200" cy="200" r="32" fill="#c9ced8"/><circle cx="200" cy="200" r="13" fill="#5b6270"/></g>
+      <circle class="led" cx="200" cy="52" r="7" fill="#FF5A5A"/>
+    </svg>
+    <div class="lpad">
+      <div class="ltitle">Kluis van de grijze kunstenaar</div>
+      <h2>Voer de kluiscode in</h2>
+      <div class="ldig" id="ldig"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      <div class="keys" id="keys"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="kdel" data-k="del">wis</button><button type="button" data-k="0">0</button><button type="button" class="kok" data-k="ok">open</button></div>
+      <div class="lmsg" id="lmsg">Zes cijfers. Alle kleuren zitten hierachter.</div>
+    </div>
+  </div>
+  <div class="lwin"><div><h1>Laat de kleur los!</h1><p>De kluis is open. Pak de verf: tijd voor splash painting.</p></div></div>
+</div>
 <div id="score" class="ov"><div class="card2">
   <div class="shead"><h3>Het <span>scorebord</span></h3><div class="stabs"><button class="on" data-tab="give" type="button">Punten geven</button><button data-tab="board" type="button">Klassement</button></div></div>
   <div class="spanel on" id="sp-give">
@@ -964,6 +1032,48 @@ document.getElementById("sAuto").onclick=()=>{ const order=(state.order||[]).map
 let sArmed=false;
 document.getElementById("sClear").onclick=e=>{ if(!sArmed){ sArmed=true; e.target.textContent="Zeker? Klik nog eens"; setTimeout(()=>{ sArmed=false; e.target.textContent="Wissen"; },3000); return; } state.score={}; save(); sArmed=false; e.target.textContent="Wissen"; renderScore(); };
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ ["score","uitleg"].forEach(id=>document.getElementById(id).classList.remove("show")); } });
+
+// ---------- kluisslot (voor bij de kluis) ----------
+const KLUIS_H=842079347388888;
+const LK=document.getElementById("lock"); let lcode="", lbusy=false, wakeLock=null;
+function lockRender(){ document.querySelectorAll("#ldig div").forEach((d,i)=>{ const v=lcode[i]||""; if(d.textContent!==v){ d.textContent=v; if(v){ d.classList.remove("f"); void d.offsetWidth; d.classList.add("f"); } } }); }
+function keyClick(){ const c=ac(); if(!c) return; const n=c.currentTime; noiseBurst(n,0.025,0.35,2600,1400,"bandpass",3,0.05); const o=c.createOscillator(), g=c.createGain(); o.type="sine"; o.frequency.value=hum(620,0.04); env(g,n,0.002,0.08,0.05); o.connect(g); out(g,0.05); o.start(n); o.stop(n+0.08); }
+function lockKey(k){ if(lbusy) return; const b=document.querySelector(`#keys [data-k="${k}"]`); if(b){ b.classList.add("press"); setTimeout(()=>b.classList.remove("press"),110); }
+  LK.classList.remove("bad");
+  if(k==="del"){ lcode=lcode.slice(0,-1); keyClick(); }
+  else if(k==="ok"){ lockTry(); return; }
+  else if(/^\d$/.test(k) && lcode.length<6){ lcode+=k; keyClick(); }
+  lockRender(); if(lcode.length===6) setTimeout(lockTry,350); }
+function lockTry(){ if(lbusy) return; const msg=document.getElementById("lmsg");
+  if(lcode.length<6){ msg.textContent="Er ontbreken nog cijfers."; return; }
+  if(cyrb53("kluis:"+lcode,7)!==KLUIS_H){ lbusy=true; LK.classList.add("bad"); errSound(); msg.textContent=["Fout. De grijze kunstenaar grinnikt.","Nee. Alles blijft grijs.","Mis. Check jullie zes cijfers nog eens."][Math.floor(Math.random()*3)];
+    setTimeout(()=>{ lcode=""; lockRender(); LK.classList.remove("bad"); lbusy=false; },1100); return; }
+  lbusy=true; msg.textContent=""; lockOpen(); }
+function lockOpen(){
+  const c=ac(); const notes=[523.25,587.33,659.25,783.99,880,1046.5];
+  LK.classList.add("ok"); document.querySelectorAll("#ldig div").forEach((d,i)=>setTimeout(()=>{ d.classList.remove("f"); void d.offsetWidth; d.classList.add("f"); const cc=ac(); if(cc) marimba(cc.currentTime,notes[i],0.16,0.8); },i*160));
+  setTimeout(()=>{ LK.classList.add("spin"); drumroll(2600); },1400);
+  setTimeout(()=>{ LK.classList.add("bolts"); const cc=ac(); if(cc){ const n=cc.currentTime; clunk(n); clunk(n+0.35); clunk(n+0.7); } },4100);
+  setTimeout(()=>{ LK.classList.add("open"); const cc=ac(); if(cc){ const n=cc.currentTime; splat(n,1.3); splat(n+0.15,1); splat(n+0.32,0.8); noiseBurst(n+0.05,2,0.09,9000,5000,"highpass",0.5,0.6); }
+    const s=document.getElementById("lsplat"); s.innerHTML=""; s.setAttribute("viewBox","0 0 100 60"); s.setAttribute("preserveAspectRatio","xMidYMid slice");
+    ["#FFCC33","#FF3333","#FF99CC","#479554","#60A5FA","#FF5A1F","#8E24AA"].forEach((col,i)=>addSplats(s,[0,0,100,60],col,(Date.now()+i*733)%100000,3.4,8));
+    addIcons(s,[0,0,100,60],Date.now()%9999,8,14,HOUSE);
+    confetti({x:innerWidth*0.35,y:innerHeight/2,count:200,power:20}); },5500);
+  setTimeout(()=>{ LK.classList.add("win"); fanfareSound();
+    [0,700].forEach(dl=>setTimeout(()=>{ confetti({x:innerWidth*0.04,y:innerHeight*0.96,count:70,angle:-Math.PI/3,spread:0.8,power:24}); confetti({x:innerWidth*0.96,y:innerHeight*0.96,count:70,angle:-Math.PI*2/3,spread:0.8,power:24}); },dl)); },6900);
+}
+function openLock(){ try{ document.activeElement && document.activeElement.blur(); }catch(e){} lcode=""; lbusy=false; LK.className="show"; document.getElementById("lsplat").innerHTML=""; document.getElementById("lmsg").textContent="Zes cijfers. Alle kleuren zitten hierachter."; lockRender(); ac();
+  try{ if(document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){}
+  try{ if(navigator.wakeLock) navigator.wakeLock.request("screen").then(w=>wakeLock=w).catch(()=>{}); }catch(e){} }
+function closeLock(){ LK.className=""; try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){} try{ wakeLock && wakeLock.release(); }catch(e){} if(location.hash==="#kluis") history.replaceState(null,"",location.pathname); }
+document.getElementById("lockBtn").onclick=openLock;
+document.getElementById("keys").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) lockKey(b.dataset.k); });
+document.addEventListener("keydown",e=>{ if(!LK.classList.contains("show")) return; if(/^\d$/.test(e.key)) lockKey(e.key); else if(e.key==="Backspace") lockKey("del"); else if(e.key==="Enter") lockKey("ok"); e.stopPropagation(); }, true);
+{ const ex=document.getElementById("lexit"); let ht=null;
+  const start=e=>{ e.preventDefault(); ex.classList.add("hold"); ht=setTimeout(()=>{ ex.classList.remove("hold"); closeLock(); },1500); };
+  const stop=()=>{ ex.classList.remove("hold"); clearTimeout(ht); };
+  ex.addEventListener("pointerdown",start); ["pointerup","pointerleave","pointercancel"].forEach(ev=>ex.addEventListener(ev,stop)); }
+if(location.hash==="#kluis"){ document.getElementById("intro").classList.add("gone"); openLock(); }
 
 // ---------- reset (spelleider) ----------
 let armed=false;
